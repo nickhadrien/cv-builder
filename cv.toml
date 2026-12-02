@@ -1,0 +1,52 @@
+# Настройки сборки резюме. Все параметры необязательны: удалите файл — соберётся с значениями по умолчанию.
+# Пути — относительно папки с этим файлом. Текст резюме — в content/*.md, фото — в assets/, шрифты — в fonts/.
+
+output = "docs/Nikita_Shadrin_CV.pdf"   # docs/ публикуется на GitHub Pages
+
+[page]
+margin_mm = 15.0        # поля страницы
+
+[photo]
+# file = "assets/photo.jpg"   # другой файл вместо assets/photo.{jpg,jpeg,png,webp}
+width_mm = 27.0
+height_mm = 36.0
+crop = "top"            # top | center | bottom — что останется при обрезке по вертикали
+corner_mm = 0.0         # скругление углов самого фото; 0 — прямые
+reserve = true          # пока фото нет — оставлять под него пустое место того же размера
+placeholder = false     # true — показывать это место уголками-«прицелом» (для макета, не для рассылки)
+
+[layout]
+level = "auto"          # auto — самый свободный уровень, который помещается на одну страницу;
+                        # или точное имя: spacious, airy, normal, tight, dense, compact
+
+[palette]               # Cascade Palette: design_engine.py palette-cascade --intent energy --mode minimal
+accent = "#1a7897"      # заголовки, ссылки, маркеры списков, узел разделителя
+neon = "#3ec53e"        # неоновый брусок в разделителе
+text = "#1d1c1a"        # основной текст
+muted = "#838079"       # даты, контакты, стек
+
+[style]
+uppercase_headings = true    # имя и заголовки разделов — ЗАГЛАВНЫМИ
+bullet = "▪"                 # маркер списков
+photo_corners = true         # уголки-«прицел» вокруг фото
+tagline_prefix = "// "       # строка должности начинается как комментарий в коде; "" — без префикса
+section_index = true         # номер раздела перед заголовком: «01  НАВЫКИ»
+chip_shape = "cut"          # round | cut | square — форма «таблеток» (cut — срезанные углы)
+bracket_dates = true        # даты записей в квадратных скобках: [11.2023 — н. в.]
+header_rule = false         # линия с неоновым бруском над именем — рамка шапки
+
+[font]                  # основной текст
+family = "Segoe UI"     # Calibri, Segoe UI, Times New Roman, Georgia, Verdana, Tahoma — системные шрифты Windows
+# Свои шрифты (TTF): положите файлы в папку резюме и укажите здесь. files = {} — вернуться к системному.
+# files = { regular = "fonts/PT_Sans-Regular.ttf", bold = "fonts/PT_Sans-Bold.ttf", italic = "fonts/PT_Sans-Italic.ttf", bold_italic = "fonts/PT_Sans-BoldItalic.ttf" }
+
+[font.heading]         # имя и заголовки разделов
+files = { regular = "fonts/JetBrainsMono-Regular.ttf", bold = "fonts/JetBrainsMono-Bold.ttf", black = "fonts/JetBrainsMono-ExtraBold.ttf" }
+
+[font.mono]             # даты, контакты, стек, маркеры
+files = { regular = "fonts/JetBrainsMono-Regular.ttf" }
+
+# Копия на другом языке: своя папка с текстами и свой итоговый файл (без output — к имени добавится _EN).
+# Сборка: python build.py --lang en
+[languages.en]
+content = "content.en"
