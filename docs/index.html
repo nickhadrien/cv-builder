@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Никита Шадрин — Инженер-тестировщик / QA Engineer</title>
+  <meta name="description" content="Инженер-тестировщик (QA Engineer). Санкт-Петербург, удалённая работа. Резюме на русском и английском — PDF.">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Никита Шадрин — Инженер-тестировщик / QA Engineer">
+  <meta property="og:description" content="Резюме на русском и английском (PDF). Санкт-Петербург, удалённая работа.">
+  <meta property="og:url" content="https://nickhadrien.github.io/cv-builder/">
+  <meta name="theme-color" content="#1a7897">
+
+  <style>
+    /* Палитра и формы — те же, что в резюме (cv.toml: [palette], chip_shape = "cut") */
+    :root {
+      --accent: #1a7897;
+      --neon: #3ec53e;
+      --text: #1d1c1a;
+      --muted: #6a675f;
+      --line: #b9d3dc;
+      --fill: #f1f6f8;
+      --fill-hover: #e1edf1;
+      --outline: #9bbfcb;
+      --page: #f4f4f2;
+      --card: #ffffff;
+      --on-accent: #ffffff;
+      --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+      --sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --accent: #4aa6c6;
+        --text: #e9e7e3;
+        --muted: #a5a29b;
+        --line: #2f4d57;
+        --fill: #1b282e;
+        --fill-hover: #22353d;
+        --outline: #3c6577;
+        --page: #131415;
+        --card: #1b1c1e;
+        --on-accent: #0f1416;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--page);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      padding: 40px 44px 38px;
+      background: var(--card);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 10px 30px rgba(29, 28, 26, .07);
+    }
+
+    /* уголки-«прицел», как вокруг фото в резюме */
+    .card::before, .card::after { content: ""; position: absolute; width: 14px; height: 14px; }
+    .card::before { top: 8px; left: 8px; border-top: 1.5px solid var(--accent); border-left: 1.5px solid var(--accent); }
+    .card::after { right: 8px; bottom: 8px; border-right: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); }
+
+    /* разделитель: неоновый брусок, тонкая линия, квадратный «узел» */
+    .rule {
+      height: 2.4px;
+      margin: 0 0 24px;
+      background:
+        linear-gradient(var(--neon), var(--neon)) 0 0 / 22px 2.4px no-repeat,
+        linear-gradient(var(--line), var(--line)) 25px 50% / calc(100% - 27.4px) .6px no-repeat,
+        linear-gradient(var(--accent), var(--accent)) 100% 0 / 2.4px 2.4px no-repeat;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font: 800 clamp(24px, 5.4vw, 32px) / 1.15 var(--mono);
+      letter-spacing: .01em;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      margin: 0 0 20px;
+      font: 500 13px / 1.5 var(--mono);
+      color: var(--accent);
+    }
+    .tagline .marker { color: var(--muted); }
+
+    .meta {
+      margin: 0 0 6px;
+      font: 400 12.5px / 1.7 var(--mono);
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .meta a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+    .meta a:hover { border-bottom-color: var(--accent); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    /* кнопка — та же «таблетка» со срезанными углами: рамка снаружи, заливка изнутри */
+    .btn {
+      display: inline-block;
+      padding: 1px;
+      background: var(--outline);
+      color: var(--text);
+      font: 500 13px / 1 var(--mono);
+      text-decoration: none;
+      clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+      transition: background .15s;
+    }
+    .btn span {
+      display: block;
+      padding: 13px 20px;
+      background: var(--fill);
+      clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+      transition: background .15s;
+    }
+    .btn:hover { background: var(--accent); }
+    .btn:hover span { background: var(--fill-hover); }
+    .btn:focus-visible { outline: none; }
+    .btn:focus-visible span { box-shadow: inset 0 0 0 2px var(--accent); }
+
+    .btn--primary { background: var(--accent); color: var(--on-accent); }
+    .btn--primary span { background: var(--accent); }
+    .btn--primary:hover { background: var(--outline); }
+    .btn--primary:hover span { background: var(--fill-hover); color: var(--text); }
+
+    @media (max-width: 480px) {
+      .card { padding: 32px 24px 28px; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .btn { text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <div class="rule" aria-hidden="true"></div>
+
+    <h1>Никита Шадрин</h1>
+    <p class="tagline"><span class="marker">//</span> Инженер-тестировщик / QA Engineer</p>
+
+    <p class="meta">Санкт-Петербург, Россия · Удалённая работа</p>
+    <p class="meta">
+      <a href="mailto:nickhadrien@gmail.com">nickhadrien@gmail.com</a> ·
+      <a href="https://t.me/nickhadrien">Telegram</a> ·
+      <a href="https://github.com/nickhadrien">GitHub</a>
+    </p>
+
+    <nav class="actions" aria-label="Скачать резюме">
+      <a class="btn btn--primary" href="Nikita_Shadrin_CV.pdf" lang="ru"><span>Резюме на русском</span></a>
+      <a class="btn" href="Nikita_Shadrin_CV_EN.pdf" lang="en"><span>Resume in English</span></a>
+    </nav>
+  </main>
+</body>
+</html>

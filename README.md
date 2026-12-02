@@ -6,6 +6,7 @@
 
 - [Резюме на русском](docs/Nikita_Shadrin_CV.pdf)
 - [Resume in English](docs/Nikita_Shadrin_CV_EN.pdf)
+- [Посадочная страница](https://nickhadrien.github.io/cv-builder/) — визитка с кнопками «Скачать резюме» (`docs/index.html`)
 
 Через GitHub Pages они открываются по ссылкам без «скачать»:
 [nickhadrien.github.io/cv-builder/Nikita_Shadrin_CV.pdf](https://nickhadrien.github.io/cv-builder/Nikita_Shadrin_CV.pdf) и
@@ -98,7 +99,7 @@ content/          текст резюме, русская версия
 content.en/       английская копия
 assets/           фото
 fonts/            JetBrains Mono
-docs/             готовые PDF — их публикует GitHub Pages
+docs/             готовые PDF и посадочная страница index.html — их публикует GitHub Pages
 cv.toml           настройки
 tests/            автотесты
 ```
